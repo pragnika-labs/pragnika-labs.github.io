@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pragnika Mancholaa, Data Analyst</title>
+<meta name="description" content="Explore my data analysis projects in a tiny pixel art city. Each building holds a question I answered with data.">
+<link rel="canonical" href="https://askprags.online/">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://askprags.online/">
+<meta property="og:title" content="Pragnika Mancholaa, Data Analyst">
+<meta property="og:description" content="Explore my data analysis projects in a tiny pixel art city. Each building holds a question I answered with data.">
+<meta property="og:image" content="https://askprags.online/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+20&family=VT323&display=swap">
+<style>
+/* A bright modern city, the same in both themes. The accent is the burgundy of her top. */
+:root{color-scheme:light;--ink:#262338;--paper:#fffaf1;--dim:#66627a;--rust:#a32a4c;--gold:#eeb03c;--slate:#5b86a8}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:#d9d5d3;color:var(--ink);font:400 24px/1.15 VT323,ui-monospace,monospace}
+h2,p{margin:0}h2,button,a.b,#who b,.row b{font:400 21px/1.1 "Jersey 20",VT323,monospace}button,a.b{color:inherit}
+a{color:var(--rust);text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+#world{position:fixed;left:0;top:0;image-rendering:pixelated;image-rendering:crisp-edges;image-rendering:pixelated;touch-action:manipulation}
+.box{background:var(--paper);border:4px solid var(--ink);box-shadow:inset 0 0 0 4px #cfe0ea,0 6px 0 #26233844}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:4px 16px;background:var(--paper);border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);text-decoration:none}
+.b:hover{background:#e3f0f6}.b:active{transform:translateY(4px);box-shadow:none}
+.b.go{background:var(--rust);color:#fff}.b.go:hover{background:#7f1d39}
+#tags{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+#tags button{position:absolute;left:0;top:0;pointer-events:auto;color:var(--ink);background:var(--paper);border:3px solid var(--ink);white-space:nowrap}
+.sign{display:grid;grid-template-columns:auto 1fr;column-gap:8px;text-align:left;padding:0 15px 0 0;box-shadow:0 3px 0 #26233855}
+.sign span{grid-row:1/3;display:grid;place-items:center;padding:5px 6px;background:var(--sign);border-right:3px solid var(--ink)}
+.sign canvas{width:24px;height:24px;image-rendering:pixelated}
+.sign b{align-self:end;font:400 18px/1 "Jersey 20",VT323,monospace;padding-top:3px}.sign i{font:400 17px/1 VT323,monospace;color:var(--dim);padding-bottom:3px}
+/* two little legs hold the board on the roof */
+.sign::after{content:"";position:absolute;left:18%;right:18%;top:100%;height:7px;margin-top:3px;border:solid var(--ink);border-width:0 4px;pointer-events:none}
+/* not visited yet: a yellow mark. Visited: a leaf green tick */
+.sign::before{position:absolute;right:-11px;top:-12px;min-width:20px;height:20px;border:3px solid var(--ink);box-sizing:content-box;font:400 19px/19px "Jersey 20",VT323,monospace;text-align:center}
+.sign.new::before{content:"!";background:#ffd166}.sign.done::before{content:"✓";background:#a8d86a;font-family:VT323,monospace}
+#tags .sign:hover,#tags .sign:focus-visible{background:var(--sign);color:#fffaf1;z-index:1}#tags .sign:hover i,#tags .sign:focus-visible i{color:inherit}
+#tags .sign[style*="eeb03c"]:hover,#tags .sign[style*="eeb03c"]:focus-visible{color:var(--ink)}
+#pet{font:400 18px/1 "Jersey 20",VT323,monospace;padding:4px 8px 5px}#tags #pet:hover{background:#ffd9e4}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="intro">
+<canvas id="world" aria-hidden="true"></canvas>
+<div id="tags"></div>
+
+<style>
+#top{position:fixed;left:16px;right:16px;top:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;pointer-events:none}
+#top>*{pointer-events:auto}
+#who{padding:9px 16px 10px;margin-right:auto;line-height:1.15}
+#who b{display:block;font-size:26px}
+#who span{font-size:21px;color:var(--dim)}
+@media(max-width:640px){#top{left:10px;right:10px;top:10px;gap:8px}#who{width:100%;display:flex;flex-wrap:wrap;gap:0 12px;align-items:baseline}#who b{font-size:24px}#top .long{display:none}#top .cap{text-transform:capitalize}#top{gap:6px}.b{padding:4px 12px}}
+</style>
+<div id="top">
+<div id="who" class="box"><b>Pragnika Mancholaa</b><span id="count">Data analyst</span></div>
+<button class="b" id="listb">All projects</button><button class="b" id="resb">Resume</button><button class="b" id="mailb">Contact</button><button class="b" id="tune" aria-label="Background music" aria-pressed="false"><svg viewBox="0 0 12 12" width="24" height="24" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M4 1h7v2H4zM4 3h1v6H4zM10 3h1v5h-1zM2 8h3v3H2zM1 9h1v1H1zM8 7h3v3H8zM7 8h1v1H7z"/><path class="mute" fill="#a32a4c" d="M0 0h2v1H0zM1 1h2v1H1zM2 2h2v1H2zM3 3h2v1H3zM4 4h2v1H4zM5 5h2v1H5zM6 6h2v1H6zM7 7h2v1H7zM8 8h2v1H8zM9 9h2v1H9zM10 10h2v1h-2z"/></svg><span class="long">Music off</span></button>
+</div>
+
+<style>
+#talk{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);width:min(820px,calc(100vw - 20px));max-height:calc(100vh - 150px);overflow:auto;padding:20px 22px;display:grid;grid-template-columns:176px minmax(0,1fr);gap:20px}
+#talk[hidden]{display:none}
+#face{box-sizing:content-box;width:168px;height:168px;image-rendering:pixelated;background:#cfe3ee;border:4px solid var(--ink)}
+#talk:focus{outline:0}
+#talk h2{font-size:30px;line-height:1.05}
+#say{font-size:25px;margin-top:6px;max-width:34em}
+#more p{margin-top:10px}#more .s{font-size:21px;color:var(--dim)}
+.row{display:grid;grid-template-columns:118px minmax(0,1fr) 66px;gap:10px;align-items:center;margin-top:7px;font-size:23px}
+.row i{display:block;height:20px;min-width:4px;background:var(--c);box-shadow:inset 0 -5px 0 #0002,inset 0 4px 0 #fff4;transition:width .5s steps(9)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:12px}
+.list .b{justify-content:flex-start;text-align:left;line-height:1.15;padding-block:8px}
+@media(max-width:640px){#talk{display:block;padding:14px;bottom:12px;max-height:62vh}#face{width:84px;height:84px;float:left;margin:0 12px 6px 0}#talk h2{font-size:25px}#say{font-size:22px}#more,.acts{clear:both}.row{grid-template-columns:104px minmax(0,1fr) 60px}}
+#tune{gap:8px;padding-inline:12px}#tune .long{min-width:74px;text-align:left}#tune[aria-pressed=true]{background:#d9f0c0}#tune[aria-pressed=true] .mute{display:none}
+@media(max-width:860px){#tune .long{display:none}}@media(max-width:640px){#top .b:not(#tune){flex:1 1 auto;padding-inline:6px}#top #tune{padding-inline:9px}}
+#toast{position:fixed;left:16px;top:104px;padding:9px 18px;white-space:nowrap}
+@media(max-width:640px){#toast{left:50%!important;transform:translateX(-50%)!important;top:138px;white-space:normal;width:80vw;text-align:center}}
+</style>
+<div id="talk" hidden class="box" role="dialog" aria-labelledby="ttl" tabindex="-1">
+<canvas id="face" width="168" height="168" role="img" aria-label="Pixel portrait of Pragnika"></canvas>
+<div><h2 id="ttl">Hi, I'm Pragnika!</h2><p id="say" aria-live="polite">I'm a data analyst in Hyderabad. Welcome to my little town.</p><div id="more"></div><div class="acts" id="acts"></div></div>
+</div>
+<style>
+#talk.wide{width:min(1080px,calc(100vw - 20px))}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:26px;margin-top:12px;align-items:start}.two:has(dl:only-child){grid-template-columns:minmax(0,1fr)}
+dl{margin:0}dt{font:400 21px/1.1 "Jersey 20",VT323,monospace;color:var(--rust)}dd{margin:1px 0 9px;font-size:22px;line-height:1.08}
+.chart{background:#fff;border:3px solid var(--ink);padding:12px 14px}#more .chart .cap{margin:0 0 4px;font:400 20px/1.1 "Jersey 20",VT323,monospace}#more .chart .s{font-size:19px;line-height:1.08}
+.chart .row{grid-template-columns:96px minmax(0,1fr) 58px}
+dialog{border:4px solid var(--ink);background:var(--paper);color:inherit;padding:0;width:min(900px,calc(100vw - 20px));height:min(1200px,calc(100vh - 28px));max-width:none;max-height:none;overflow:hidden}
+dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}dialog::backdrop{background:#262338b0}
+#paper header{display:flex;gap:10px;align-items:center;padding:12px 14px;border-bottom:4px solid var(--ink)}#paper h2{margin-right:auto;font-size:27px}
+#sheet{overflow:auto;background:#fff}#page{position:relative;width:100%}#page img{display:block;width:100%;height:auto;max-width:none}#sheet.near #page{width:210%}#page a{position:absolute;border-radius:2px}#page a:hover{background:#ffd16666;box-shadow:0 2px 0 var(--rust)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr);gap:12px}.chart{order:-1}dd{font-size:21px}}
+</style>
+<dialog id="paper" aria-labelledby="ptitle"><header><h2 id="ptitle">My resume</h2><button class="b" id="zoom">Zoom in</button><button class="b go" id="shut">Close</button></header><div id="sheet" tabindex="0"><div id="page"><img src="resume.png" width="2068" height="2924" alt="Resume of Pragnika Mancholaa, data analyst: summary, skills, projects, education and certifications"><a href="mailto:pragnikamancholaa@gmail.com" target="_blank" rel="noopener" aria-label="pragnikamancholaa@gmail.com" style="left:21.86%;top:7.68%;width:24.83%;height:1.71%"></a><a href="https://www.linkedin.com/in/pragnika-mancholaa" target="_blank" rel="noopener" aria-label="linkedin.com/in/pragnika-mancholaa" style="left:7.70%;top:9.19%;width:27.61%;height:1.71%"></a><a href="https://github.com/pragnika-labs" target="_blank" rel="noopener" aria-label="github.com/pragnika-labs" style="left:35.87%;top:9.19%;width:19.58%;height:1.71%"></a><a href="https://github.com/pragnika-labs/company-case-studies" target="_blank" rel="noopener" aria-label="GitHub" style="left:33.35%;top:34.69%;width:6.03%;height:1.71%"></a><a href="https://datastudio.google.com/reporting/6af69bbd-9337-421e-b390-45fe7a2274d6" target="_blank" rel="noopener" aria-label="Data Studio Dashboard" style="left:39.94%;top:34.69%;width:18.27%;height:1.71%"></a><a href="https://github.com/pragnika-labs/ecommerce-inventory-pipeline" target="_blank" rel="noopener" aria-label="GitHub" style="left:31.67%;top:55.24%;width:6.03%;height:1.71%"></a><a href="https://public.tableau.com/views/E-CommerceInventoryandSalesAnalyticsPipeline/E-CommerceSalesDashboard" target="_blank" rel="noopener" aria-label="Tableau Dashboard" style="left:38.26%;top:55.24%;width:15.57%;height:1.71%"></a><a href="https://github.com/pragnika-labs/audio-aura" target="_blank" rel="noopener" aria-label="GitHub" style="left:29.89%;top:71.27%;width:6.03%;height:1.71%"></a><a href="https://drive.google.com/file/d/126Xu8QlPaeiI3K6R2D5MciWnq3quItJ-/view?usp=sharing" target="_blank" rel="noopener" aria-label="Accenture North America, Data Analytics and Visualization Job Simulation (Forage, 2024)" style="left:10.08%;top:84.57%;width:67.47%;height:1.71%"></a><a href="https://drive.google.com/file/d/11OLz0WO1yG2Kz4BHsm4yx-osv5zvpwJB/view?usp=sharing" target="_blank" rel="noopener" aria-label="Tata Group, Data Visualisation: Empowering Business with Effective Insights (Forage, 2024)" style="left:10.08%;top:86.14%;width:69.44%;height:1.71%"></a><a href="https://drive.google.com/file/d/120q58MoiuFE--vu1hnKNdXrGpZVysHNp/view?usp=sharing" target="_blank" rel="noopener" aria-label="Elewayte, AI and ML Training Program with project work (Certificate of Internship, Jul - Aug 2023)" style="left:10.08%;top:87.71%;width:73.26%;height:1.71%"></a></div></div></dialog>
+<div id="toast" class="box" role="status" hidden></div>
+
+<style>
+/* the opening screen */
+#intro{position:fixed;inset:0;z-index:10;overflow:hidden;background:#bfdcea}
+#intro.out{background:none;pointer-events:none}#intro.out #hi{visibility:hidden}
+#stage,#fx,#her{position:absolute;left:0;top:0;image-rendering:pixelated}#her{transform-origin:59.5% 97.8%;animation:pop .62s .35s linear both}
+/* she pops up from the ground: stretch, squash, settle */
+@keyframes pop{0%{transform:scale(0)}38%{transform:scale(.88,1.17)}60%{transform:scale(1.1,.91)}78%{transform:scale(.96,1.04)}90%{transform:scale(1.015,.99)}100%{transform:none}}
+#hi{position:absolute;padding:24px 26px 28px;transition:opacity .35s,translate .35s steps(6)}
+#hi.wait{opacity:0;translate:0 12px}
+#hi h1{margin:0;font:400 38px/1 "Jersey 20",VT323,monospace;display:flex;align-items:center;gap:12px}
+#hi p{font-size:25px;line-height:1.12;margin:10px 0 16px}
+#start{min-height:56px;padding:6px 24px;font-size:28px}
+#intro:focus{outline:0}
+#hi::before,#hi::after{content:"";position:absolute;clip-path:polygon(100% 0,75% 0,75% 17%,50% 17%,50% 33%,25% 33%,25% 42%,0 42%,0 58%,25% 58%,25% 67%,50% 67%,50% 83%,75% 83%,75% 100%,100% 100%)}
+#hi::before{left:-28px;top:var(--tail,52px);width:28px;height:48px;background:var(--ink)}
+#hi::after{left:-18px;top:calc(var(--tail,52px) + 8px);width:22px;height:32px;background:var(--paper)}
+#intro.stack #hi{padding:16px 18px 20px}#intro.stack #hi h1{font-size:33px}#intro.stack #hi p{font-size:22px;margin:8px 0 14px}#intro.stack #start{width:100%}
+#intro.stack #hi::before{left:50%;top:-38px;margin-left:-14px;rotate:90deg}#intro.stack #hi::after{left:50%;top:-23px;margin-left:-11px;rotate:90deg}
+@media(min-width:1701px){#hi{padding:32px 36px 38px}#hi h1{font-size:56px}#hi p{font-size:36px}#start{min-height:70px;font-size:36px}}
+@media(max-height:430px){#hi{padding:14px 18px 18px}#hi h1{font-size:30px}#hi p{font-size:21px;margin:6px 0 10px}#start{min-height:46px;font-size:23px}}
+</style>
+<div id="intro" tabindex="-1" role="dialog" aria-labelledby="hey">
+<canvas id="stage" role="img" aria-label="Pragnika in pixel art, holding an open laptop and waving on a lakeside promenade, with a city skyline and a metro bridge behind her"></canvas>
+<canvas id="her" aria-hidden="true"></canvas><canvas id="fx" aria-hidden="true"></canvas>
+<div id="hi" class="box wait"><h1 id="hey">Hi! I'm Pragnika</h1>
+<p id="hello">I'm a Computer Science graduate who enjoys exploring data, solving problems and building interesting things. Welcome to my little corner of the internet!</p>
+<button class="b go" id="start">Explore my world →</button></div>
+</div>
+
+<script src="town.js"></script>
+<script src="intro.js"></script>
+</body>
+</html>

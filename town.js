@@ -261,21 +261,24 @@ const hide=e=>{$('talk').hidden=true;clearInterval(typing);if(found.size===work.
 const para=(t,c)=>{const p=document.createElement('p');p.textContent=t;p.className=c||'';return p};
 const bars=(b,m)=>{const d=document.createElement('div');d.innerHTML=b.map(v=>`<div class="row"><span>${v[0]}</span><i style="width:${v[1]/m*100}%;--c:${v[3]}"></i><b>${v[2]}</b></div>`).join('');return d};
 const score=()=>{$('count').textContent=found.size?`${found.size} of ${work.length} projects found`:'Data analyst'};
-const open=p=>{
+// counts each thing once per visit, without names or cookies
+const told=new Set(),tell=n=>{if(told.has(n))return;told.add(n);try{window.goatcounter?.count?.({path:n,title:n,event:true})}catch{}};
+document.addEventListener('click',e=>{const a=e.target.closest?.('a[href]');if(a)tell('Link: '+a.href.replace(/^https?:\/\/(www\.)?|\?.*$/g,''))},true);
+const open=p=>{tell('Building: '+p.name);
   const first=!p.info&&!found.has(p.id);if(first){found.add(p.id);score();p.tag.classList.replace('new','done')}
   const more=[];if(p.story){const two=document.createElement('div'),dl=document.createElement('dl');two.className='two';for(const[k,v]of p.story){const a=document.createElement('dt'),d=document.createElement('dd');a.textContent=k;d.textContent=v;if(k==='What I found')d.id='found';dl.append(a,d)}two.append(dl);if(p.bars){const f=bars(p.bars,p.max),h=document.createElement('p');f.className='chart';h.className='cap';h.textContent=p.cap;f.prepend(h);f.append(para(p.s,'s'));two.append(f)}more.push(two)}if(p.mail){const m=para('');const a=document.createElement('a');a.href='mailto:pragnikamancholaa@gmail.com';a.textContent='pragnikamancholaa@gmail.com';a.style.overflowWrap='anywhere';m.append(a);more.push(m)}if(p.s&&!p.bars)more.push(para(p.s,'s'));$('talk').classList.toggle('wide',!!p.bars);
   const acts=p.links.map(l=>btn(l[0],l[1]==='resume.png'?showResume:l[1]));
   if(p.fix)acts.unshift(btn('Count each person once',e=>{e.currentTarget.remove();$('more').querySelectorAll('.row').forEach((r,i)=>{const v=[1.53,1.58,1.53][i];r.querySelector('i').style.cssText=`width:${v/1.65*100}%;--c:var(--gold)`;r.querySelector('b').textContent=v+'%'});$('found').textContent='Counted properly, all three turn about 1.5% of visitors into buyers. Ads work just as well. My first total was 23% too high.'},'b go'));
   acts.push(btn('Keep exploring',hide));say(p.q,p.a,more,acts)};
 let tt=0;const toast=t=>{$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,2600)};
-const showResume=()=>$('paper').showModal();
+const showResume=()=>{tell('Opened resume');$('paper').showModal()};
 $('resb').onclick=showResume;$('shut').onclick=()=>$('paper').close();$('paper').onclick=e=>{if(e.target===$('paper'))$('paper').close()};
 $('zoom').onclick=()=>{const z=$('sheet').classList.toggle('near');$('zoom').textContent=z?'Zoom out':'Zoom in'};
 const list=()=>{$('talk').classList.remove('wide');const d=document.createElement('div');d.className='list';d.append(...work.map(p=>btn(p.q,()=>visit(p,true))));say('All projects','Pick one and I\u2019ll take you straight there.',[d],[btn('Close',hide)])};
-const hello=()=>say('Each place holds a question',(matchMedia('(pointer:coarse)').matches?'Tap a building and I\u2019ll walk there. ':'Click a building and I\u2019ll walk there, or use the arrow keys. ')+'My tree is only a sapling now. Every project you find helps it grow, just like my findings can help a business grow.',[],[btn("Let's go",hide,'b go'),btn('Just show me the projects',list)]);
+const hello=()=>tell('Entered the city')||say('Each place holds a question',(matchMedia('(pointer:coarse)').matches?'Tap a building and I\u2019ll walk there. ':'Click a building and I\u2019ll walk there, or use the arrow keys. ')+'My tree is only a sapling now. Every project you find helps it grow, just like my findings can help a business grow.',[],[btn("Let's go",hide,'b go'),btn('Just show me the projects',list)]);
 // once, after the sixth project and after the tree has finished growing
 let ending=0;
-const finale=()=>{ending=2;$('talk').classList.remove('wide');const m=para(''),a=document.createElement('a');a.href='mailto:pragnikamancholaa@gmail.com';a.textContent='pragnikamancholaa@gmail.com';a.style.overflowWrap='anywhere';m.append(a);
+const finale=()=>{ending=2;tell('Found all six');$('talk').classList.remove('wide');const m=para(''),a=document.createElement('a');a.href='mailto:pragnikamancholaa@gmail.com';a.textContent='pragnikamancholaa@gmail.com';a.style.overflowWrap='anywhere';m.append(a);
   say('You found all six!','Thank you for exploring my work. If you have a role, a project or a question in mind, I\u2019d love to hear from you.',[m],[btn('Take me to the post box',()=>visit(places.find(p=>p.id==='post')),'b go'),btn('LinkedIn','https://www.linkedin.com/in/pragnika-mancholaa'),btn('Resume',showResume),btn('Keep exploring',hide)])};
 $('listb').onclick=list;$('mailb').onclick=()=>visit(places[7],true);
 
